@@ -14,6 +14,12 @@ from pydantic import BaseModel
 load_dotenv(Path(__file__).with_name(".env"))
 
 app = FastAPI(title="AI Research Assistant")
+@app.get("/")
+async def home():
+    return {
+        "message": "AI Research Assistant Backend is running!",
+        "status": "success"
+    }
 
 origins = os.getenv("ALLOWED_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",")
 app.add_middleware(
